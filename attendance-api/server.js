@@ -19,67 +19,6 @@ mongoose.connect(process.env.MONGODB_URI).then(() => {
     console.log("Database Error", error.message);
 });
 
-// app.post("/register", async (req, res) => {
-//     // const { name, email, password } = req.body;
-//     const existUser = await Faculty.findOne({ email: req.body.email });
-
-//     if (existUser) {
-//         res.status(409).json({
-//             msg: "Email already exists"
-//         });
-//     }
-
-//     const hashPassword = await bcrypt.hash(req.body.password, 10);
-
-//     const facultyData = await Faculty.create({
-//         name: req.body.name,
-//         email: req.body.email,
-//         password: hashPassword
-//     });
-
-//     res.status(200).json({
-//         msg: "Faculty registered successfully",
-//         faculty: facultyData
-//     });
-
-// });
-
-// app.post("/login", async (req, res) => {
-//     // const { email, password } = req.body;
-
-//     const existUser = await Faculty.findOne({ email: req.body.email });
-
-//     if (!existUser) {
-//         res.status(404).json({
-//             msg: "Faculty not found"
-//         });
-//     }
-
-//     // Compare password
-//     const isMatch = await bcrypt.compare(req.body.password,existUser.password);
-
-//     if (!isMatch) {
-//         res.status(401).json({
-//             msg: "Invalid password"
-//         });
-//     }
-
-//     const token = jwt.sign(
-//         {email: existUser.email},
-//         process.env.JWT_SECRET_KEY,
-//         {expiresIn : "1h"}
-//     )
-
-//     res.status(200).json({
-//         msg: "Login successfully",
-//         token : token,
-//     });
-
-
-// });
-
-
-
 app.post("/register", async (req, res) => {
     const existfaculty = await Faculty.findOne({ email: req.body.email });
 
@@ -224,7 +163,6 @@ app.get("/attendance/today", auth, async (req, res) => {
         });
     }
 });
-
 
 
 app.listen(process.env.PORT, () => {

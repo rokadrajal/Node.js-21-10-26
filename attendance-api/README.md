@@ -52,7 +52,8 @@ attendance-api/
 │   ├── Screenshot7.png
 │   ├── Screenshot8.png
 │   ├── Screenshot9.png
-│   └── Screenshot10.png
+│   ├── Screenshot10.png
+│   └── Screenshot11.png
 │
 ├── .env
 ├── .gitignore
@@ -103,16 +104,17 @@ Testing includes:
 
 ### 4. Mark Attendance
 ![Attendance API](./Screenshots/Screenshot6.png)
+![Attendance API](./Screenshots/Screenshot7.png)
 
 ### 5. Get Today's Attendance
-![Today's Attendance](./Screenshots/Screenshot7.png)
 ![Today's Attendance](./Screenshots/Screenshot8.png)
+![Today's Attendance](./Screenshots/Screenshot9.png)
 
 ### 6.Faculty Collection
-![Faculty Collection](./Screenshots/Screenshot9.png)
+![Faculty Collection](./Screenshots/Screenshot10.png)
 
 ### 7. Attendance Collection
-![Attendance Collection](./Screenshots/Screenshot10.png)
+![Attendance Collection](./Screenshots/Screenshot11.png)
 
 
 
