@@ -1,0 +1,222 @@
+.best-section {
+  --accent: #6cb8f2;
+  --ink: #000;
+  width: 100%;
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.best-wrap {
+  width: 100%;
+  padding: 2.5rem 3rem 3rem;
+}
+
+.best-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0 0 2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.best-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.best-slider {
+  position: relative;
+  padding: 0 1.75rem; /* room for the arrows */
+}
+.best-viewport {
+  overflow: hidden;
+}
+.best-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+.best-item {
+  padding: 0 0.8rem;
+  min-width: 0;
+}
+
+.best-arrow {
+  position: absolute;
+  top: 36%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: none;
+  border: 0;
+  padding: 0.25rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.best-arrow.left { left: 0; }
+.best-arrow.right { right: 0; }
+.best-arrow:hover { color: var(--accent); }
+
+.best-img-box {
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: #f4f4f4;
+  overflow: hidden;
+}
+.best-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.best-title {
+  margin: 2rem 0 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #555;
+}
+.best-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.best-card:hover .best-title a,
+.best-title a:hover {
+  color: var(--accent);
+}
+
+.best-price {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+.best-old {
+  color: #999;
+  text-decoration: line-through;
+  margin-right: 0.5rem;
+}
+
+.best-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.best-card:hover .best-actions,
+.best-card:focus-within .best-actions {
+  opacity: 1;
+}
+@media (hover: none) {
+  .best-actions { opacity: 1; }
+}
+.best-cart,
+.best-icons button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+.best-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+.best-icons {
+  display: flex;
+  gap: 0.3rem;
+}
+.best-cart:hover,
+.best-icons button:hover {
+  color: var(--accent);
+}
+
+.promo-row {
+  display: grid;
+  grid-template-columns: 2.05fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+.promo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 108px;
+  padding: 0 3rem;
+  overflow: hidden;
+  text-decoration: none;
+}
+.promo h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.promo p {
+  margin: 0;
+}
+
+.promo-delivery {
+  background: #f4f4f5;
+  color: var(--ink);
+}
+.promo-delivery h3 { font-size: 1.1rem; }
+.promo-delivery p { font-size: 0.85rem; }
+.promo-img {
+  align-self: flex-end;
+  height: 108px;
+  width: auto;
+  max-width: 55%;
+  object-fit: contain;
+  margin-right: 5%;
+}
+
+.promo-pickup {
+  background: var(--accent);
+  color: #fff;
+}
+.promo-pickup h3 { font-size: 1.1rem; font-weight: 500; }
+.promo-pickup p { font-size: 0.85rem; font-weight: 600; }
+.promo-icon {
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 5.5rem;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+@media (max-width: 991px) {
+  .best-wrap { padding: 2rem 1.5rem; }
+  .promo-row { gap: 1rem; }
+  .promo { padding: 0 1.75rem; }
+  .promo-delivery h3 { font-size: 1rem; }
+}
+
+@media (max-width: 767px) {
+  .promo-row {
+    grid-template-columns: 1fr;
+    margin-top: 2.5rem;
+  }
+  .promo { min-height: 96px; }
+  .promo-img { height: 96px; }
+}
+
+@media (max-width: 575px) {
+  .best-wrap { padding: 1.5rem 1rem 2rem; }
+  .best-heading { gap: 0.75rem; font-size: 0.8rem; margin-bottom: 1.5rem; }
+  .best-slider { padding: 0 1.5rem; }
+  .best-item { padding: 0 0.4rem; }
+  .best-title { margin-top: 1rem; }
+  .promo { padding: 0 1.25rem; }
+  .promo-delivery h3 { font-size: 0.9rem; }
+  .promo-img { max-width: 40%; }
+  .promo-icon { font-size: 4rem; }
+}

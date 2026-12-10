@@ -1,0 +1,111 @@
+.site-footer {
+  --accent: #6cb8f2;
+  --ink: #000;
+  width: 100%;
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.footer-wrap {
+  width: 100%;
+  padding: 1.5rem 3rem 0;
+}
+
+.subscribe-band {
+  background: var(--accent);
+  padding: 1.5rem 2rem;
+}
+.subscribe-text {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.subscribe-form {
+  width: 100%;
+}
+.subscribe-input {
+  background: #f8f8f8;
+  border: 0;
+  border-radius: 0;
+  height: 39px;
+  font-size: 0.85rem;
+  box-shadow: none !important;
+}
+.subscribe-form .subscribe-btn {
+  --bs-btn-bg: #444;
+  --bs-btn-border-color: #444;
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #333;
+  --bs-btn-hover-border-color: #333;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #333;
+  --bs-btn-active-border-color: #333;
+  --bs-btn-active-color: #fff;
+  --bs-btn-focus-shadow-rgb: 68, 68, 68;
+
+  background-color: #444;
+  border: 0;
+  border-radius: 0 3px 3px 0;
+  height: 39px;
+  padding: 0 2.25rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.footer-links {
+  padding: 4rem 0 3rem;
+}
+.footer-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.footer-about {
+  font-size: 0.72rem;
+  line-height: 1.6;
+  max-width: 230px;
+  margin: 0;
+}
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer-list li {
+  margin-bottom: 0.65rem;
+}
+.footer-list a {
+  font-size: 0.72rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.footer-list a:hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  background: #f7f7f7;
+  padding: 0.9rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 991px) {
+  .footer-wrap { padding: 1.5rem 1.5rem 0; }
+  .subscribe-text { text-align: center; }
+}
+
+@media (max-width: 575px) {
+  .footer-wrap { padding: 1rem 1rem 0; }
+  .subscribe-band { padding: 1.25rem 1rem; }
+  .subscribe-text { font-size: 1.05rem; }
+  .subscribe-form { flex-direction: column; gap: 0.5rem; }
+  .subscribe-form .subscribe-btn { width: 100%; border-radius: 3px; }
+  .footer-links { padding: 2rem 0 1.5rem; }
+  .footer-about { max-width: none; }
+}

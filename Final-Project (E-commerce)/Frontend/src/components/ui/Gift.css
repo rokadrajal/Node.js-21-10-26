@@ -1,0 +1,156 @@
+.gift-section {
+  --accent: #6cb8f2;
+  --ink: #000;
+  width: 100%;
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.gift-wrap {
+  width: 100%;
+  padding: 2.5rem 3rem;
+}
+
+.gift-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 0 2.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gift-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: 1.42fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.gift-left {
+  --card-h: 315px;
+  display: grid;
+  grid-template-columns: 1.36fr 1fr;
+  grid-auto-rows: var(--card-h);
+  gap: 1.5rem 1.3rem;
+}
+.gift-electronics {
+  grid-column: 1 / -1;
+}
+
+.gift-card {
+  position: relative;
+  display: block;
+  background: #eeeeee;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+}
+.gift-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.gift-card:hover .gift-img,
+.gift-tall:hover .gift-tall-img {
+  transform: scale(1.04);
+}
+
+.gift-label {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80%;
+  padding: 1rem 0.75rem;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.gift-card:hover .gift-label,
+.gift-card:focus-visible .gift-label {
+  background: #000;
+  color: #fff;
+}
+
+.gift-tall {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 0;
+}
+
+.gift-tall-img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  background: #f5f5f5;
+  transition: transform 0.4s ease;
+}
+.gift-tall {
+  overflow: hidden;
+}
+
+.gift-tall-caption {
+  padding: 1.25rem 0.5rem 1rem;        
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  background: #fff;
+  color: var(--ink);
+  position: relative;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.gift-tall:hover .gift-tall-caption,
+.gift-tall:focus-visible .gift-tall-caption {
+  background: #000;
+  color: #fff;
+}
+
+
+@media (max-width: 1199px) {
+  .gift-left { --card-h: 260px; }
+}
+
+@media (max-width: 991px) {
+  .gift-wrap { padding: 2rem 1.5rem; }
+  .gift-grid { gap: 1rem; }
+  .gift-left { --card-h: 220px; gap: 1rem; }
+  .gift-label { font-size: 0.9rem; padding: 0.8rem 0.5rem; }
+}
+
+
+@media (max-width: 767px) {
+  .gift-grid { grid-template-columns: 1fr; }
+  .gift-left {
+    --card-h: 230px;
+    grid-template-columns: 1fr;
+  }
+  .gift-tall-img { flex: none; height: 380px; }
+}
+
+@media (max-width: 575px) {
+  .gift-wrap { padding: 1.5rem 1rem; }
+  .gift-heading { margin-bottom: 1.5rem; }
+  .gift-left { --card-h: 200px; }
+  .gift-tall-img { height: 320px; }
+}

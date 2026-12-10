@@ -1,0 +1,171 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+
+.acc-page {
+  --accent: #72bef7;
+  font-family: "Montserrat", sans-serif;
+  color: #222;
+  width: 100%;
+}
+
+.acc-wrap {
+  width: 100%;
+  padding: 0 3rem 4rem;
+}
+
+.acc-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.acc-card {
+  height: 100%;
+  padding: 1.6rem 1.6rem 1.8rem;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-top: 1px solid #000;
+}
+
+.acc-small {
+  margin: 0 0 1rem;
+  font-size: 0.7rem;
+  color: #222;
+}
+
+.acc-lead {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.acc-benefits {
+  list-style: none;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  font-size: 0.9rem;
+}
+.acc-benefits li {
+  margin-bottom: 0.45rem;
+}
+.acc-benefits svg {
+  margin-right: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.acc-label {
+  display: block;
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.acc-input {
+  display: block;
+  width: 100%;
+  height: 2.2rem;
+  margin-bottom: 0.9rem;
+  padding: 0 0.7rem;
+  background: #f7f7f7;
+  border: 0;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #000;
+}
+.acc-input:focus {
+  outline: 1px solid var(--accent);
+  background: #fff;
+}
+
+.acc-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.acc-btn {
+  padding: 0.5rem 0.9rem;
+  background: var(--accent);
+  border: 0;
+  border-radius: 2px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.acc-btn:hover {
+  filter: brightness(0.95);
+}
+
+.acc-link {
+  color: #000;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.acc-link:hover {
+  color: var(--accent);
+}
+.acc-link-btn {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.acc-register {
+  width: 100%;
+}
+
+.acc-register-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.acc-close {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 0.75rem;
+  color: #000;
+  cursor: pointer;
+}
+.acc-close:hover {
+  color: var(--accent);
+}
+.acc-close svg {
+  margin-right: 0.2rem;
+}
+
+.acc-row {
+  margin-bottom: 0.5rem;
+}
+.acc-label-inline {
+  margin: 0 0 0.9rem;
+}
+
+.acc-error {
+  margin: 0 0 0.8rem;
+  font-size: 0.85rem;
+  color: #d33;
+}
+
+@media (max-width: 991px) {
+  .acc-wrap { padding: 0 1.5rem 3rem; }
+}
+
+@media (max-width: 767px) {
+  .acc-label-inline { margin: 0 0 0.25rem; }
+  .acc-row { margin-bottom: 0; }
+}
+
+@media (max-width: 575px) {
+  .acc-wrap { padding: 0 1rem 2.5rem; }
+  .acc-card { padding: 1.2rem 1rem 1.4rem; }
+}

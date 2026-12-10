@@ -1,0 +1,135 @@
+.deals-section {
+  --accent: #6cb8f2;
+  --ink: #000;
+  width: 100%;
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.deals-wrap {
+  width: 100%;
+  padding: 3rem 3rem 3.5rem;
+}
+
+.deals-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rem;
+  margin: 0 0 2.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.deals-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.deals-slider {
+  position: relative;
+  padding: 0 2rem; 
+}
+.deals-viewport {
+  overflow: hidden;
+}
+.deals-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+.deals-item {
+  padding: 0 0.95rem;
+  min-width: 0;
+}
+
+.deals-arrow {
+  position: absolute;
+  top: 38%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: none;
+  border: 0;
+  padding: 0.25rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.deals-arrow.left {
+  left: 0;
+}
+.deals-arrow.right {
+  right: 0;
+}
+.deals-arrow:hover {
+  color: var(--accent);
+}
+
+.deal-img-box {
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+.deal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.deal-title {
+  margin: 2rem 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deal-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.deal-title a:hover {
+  color: var(--accent);
+}
+
+.deal-price {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+.deal-old {
+  color: #999;
+  text-decoration: line-through;
+  margin-right: 0.5rem;
+}
+
+.deal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.deal-card:hover .deal-actions,
+.deal-card:focus-within .deal-actions {
+  opacity: 1;
+}
+
+@media (max-width: 991px) {
+  .deals-wrap { padding: 2.5rem 1.5rem; }
+  .deals-heading { gap: 3rem; }
+}
+
+@media (max-width: 575px) {
+  .deals-wrap { padding: 2rem 1rem; }
+  .deals-heading { gap: 1rem; font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .deals-slider { padding: 0 1.5rem; }
+  .deals-item { padding: 0 0.4rem; }
+  .deal-title { margin-top: 1rem; font-size: 0.9rem; }
+  .deal-price,
+  .deal-cart { font-size: 0.9rem; }
+}
