@@ -95,23 +95,35 @@ Testing includes:
 ![Register API](./Screenshots/Screenshot1.png)
 ![Register API](./Screenshots/Screenshot2.png)
 
+---
+
 ### 2. Faculty Login
 ![Login API](./Screenshots/Screenshot3.png)
 ![Login API](./Screenshots/Screenshot4.png)
 
+---
+
 ### 3. Faculty Profile
 ![Profile API](./Screenshots/Screenshot5.png)
+
+---
 
 ### 4. Mark Attendance
 ![Attendance API](./Screenshots/Screenshot6.png)
 ![Attendance API](./Screenshots/Screenshot7.png)
 
+---
+
 ### 5. Get Today's Attendance
 ![Today's Attendance](./Screenshots/Screenshot8.png)
 ![Today's Attendance](./Screenshots/Screenshot9.png)
 
+---
+
 ### 6.Faculty Collection
 ![Faculty Collection](./Screenshots/Screenshot10.png)
+
+---
 
 ### 7. Attendance Collection
 ![Attendance Collection](./Screenshots/Screenshot11.png)
