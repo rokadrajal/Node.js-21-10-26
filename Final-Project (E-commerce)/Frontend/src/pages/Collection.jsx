@@ -1,11 +1,10 @@
-
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import "../components/ui/Collection.css";
 import { Link } from "react-router-dom";
 
-const toSlug = (text) =>
-  text.toLowerCase().replace(/\s+/g, "-");
+const toSlug = (text = "") =>
+  String(text).toLowerCase().trim().replace(/\s+/g, "-");
 
 export default function Collection({
   title = "Collections",
@@ -13,16 +12,35 @@ export default function Collection({
 }) {
   const [Collections, setCollections] = useState([]);
 
-  const API = "http://localhost:3000/all/category";
-
   useEffect(() => {
     async function userData() {
       try {
-        const response = await axios.get(API);
+        const [categoryResponse, productResponse] = await Promise.all([
+          axios.get("http://localhost:3000/all/category"),
+          axios.get("http://localhost:3000/all-products"),
+        ]);
 
-        if (response.status === 200) {
-          setCollections(response.data.category);
-        }
+        const categories = categoryResponse.data.category || [];
+        const products = productResponse.data.Product || [];
+
+        const updatedCategories = categories.map((c) => {
+          const product = products.find((p) => {
+            const categoryName =
+              typeof p.category === "object"
+                ? p.category?.categoryname
+                : p.category;
+
+            return toSlug(categoryName || "") === toSlug(c.categoryname || "");
+          });
+
+          return {
+            ...c,
+            displayImage: product?.image || c.img,
+          };
+        });
+
+        setCollections(updatedCategories);
+
       } catch (error) {
         console.log(error);
       }
@@ -45,7 +63,7 @@ export default function Collection({
             >
               <div className="collection-img-box">
                 <img
-                  src={c.img}
+                  src={c.displayImage}
                   alt={c.categoryname}
                   className="collection-img"
                   loading="lazy"

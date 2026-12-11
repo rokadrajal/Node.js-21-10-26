@@ -1,6 +1,8 @@
 import React from "react";
 import { Row, Col, Button } from "react-bootstrap";
 import {Link} from "react-router-dom"
+import { useEffect, useState } from "react";
+import axios from "axios";
 import "./ui/Category.css";
 
 const CATEGORIES = [
@@ -86,33 +88,72 @@ const CATEGORIES = [
 
 const toSlug = (text) => text.toLowerCase().replace(/\s+/g, "-");
 
+
 export default function Category() {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    axios.get("http://localhost:3000/all-products")
+      .then((res) => {
+        setProducts(res.data.Product || []);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
+
   return (
     <section className="category-section">
       <div className="category-wrap">
         <Row className="g-4 g-xl-5">
-          {CATEGORIES.map((cat) => (
-            <Col key={cat.id} xs={12} md={6} xl={4}>
-              <div className="category-card">
-                <a href={`#${toSlug(cat.links[0])}`} className="category-img-link">
-                  <img src={cat.image} alt={cat.links[0]} className="category-img" />
-                </a>
+          {CATEGORIES.map((cat) => {
+            const firstCategory = cat.links[0];
 
-                <div className="category-body">
-                  <ul className="category-list">
-                    {cat.links.map((link, i) => (
-                      <li key={link + i}>
-                        <a href={`#${toSlug(link)}`}>{link}</a>
-                      </li>
-                    ))}
-                  </ul>
-                  <a href="#all" className="category-see-all">
-                    See All
+            const firstProduct = products.find((p) => {
+              const categoryName =
+                typeof p.category === "object"
+                  ? p.category?.categoryname
+                  : p.category;
+
+              return (
+                toSlug(categoryName || "") ===
+                toSlug(firstCategory)
+              );
+            });
+
+            return (
+              <Col key={cat.id} xs={12} md={6} xl={4}>
+                <div className="category-card">
+                  <a
+                    href={`#${toSlug(firstCategory)}`}
+                    className="category-img-link"
+                  >
+                    <img
+                      src={firstProduct?.image || cat.image}
+                      alt={firstCategory}
+                      className="category-img"
+                    />
                   </a>
+
+                  <div className="category-body">
+                    <ul className="category-list">
+                      {cat.links.map((link, i) => (
+                        <li key={link + i}>
+                          <a href={`#${toSlug(link)}`}>
+                            {link}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <a href="#all" className="category-see-all">
+                      See All
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </Col>
-          ))}
+              </Col>
+            );
+          })}
         </Row>
 
         <div className="text-center mt-5">

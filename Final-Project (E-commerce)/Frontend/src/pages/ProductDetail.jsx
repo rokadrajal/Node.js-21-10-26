@@ -1,37 +1,83 @@
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FaHeart, FaFacebookF, FaTwitter, FaGooglePlusG, FaPinterestP } from "react-icons/fa";
+import axios from "axios";
 import "../components/ui/ProductDetail.css";
 
 const money = (n) => `$${Number(n).toFixed(2)}`;
 
 
-export default function ProductDetail({ products = [] }) {
+export default function ProductDetail() {
     const { id } = useParams();
-    const product = products.find((p) => String(p.id) === String(id));
+
+    const [products, setProducts] = useState([]);
+    const [product, setProduct] = useState(null);
 
     const [active, setActive] = useState(0);
     const [qty, setQty] = useState(1);
     const [tab, setTab] = useState("description");
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        setLoading(true);
+
+        axios.get("http://localhost:3000/all-products")
+            .then((res) => {
+                const allProducts = res.data.Product || [];
+                setProducts(allProducts);
+
+                const selectedProduct = allProducts.find(
+                    (p) => String(p._id) === String(id)
+                );
+
+                setProduct(selectedProduct || null);
+            })
+            .catch((error) => console.log(error))
+            .finally(() => setLoading(false));
+
         setActive(0);
         setQty(1);
         setTab("description");
         window.scrollTo(0, 0);
     }, [id]);
 
+    if (loading) {
+        return <p>Loading product...</p>;
+    }
+
     if (!product) {
         return (
             <main className="pd-page">
-                 <p>Product not found. <Link to="/catalog">Go to Catalog</Link></p>
+                <p>
+                    Product not found.
+                    <Link to="/catalog"> Go to Catalog</Link>
+                </p>
             </main>
         );
     }
 
-    const images = product.images?.length ? product.images : [product.image];
+    const images = product.images?.length
+        ? product.images
+        : [product.image];
+
     const related = products
-        .filter((p) => p.category === product.category && p.id !== product.id)
+        .filter((p) => {
+            const category1 =
+                typeof p.category === "object"
+                    ? p.category?.categoryname
+                    : p.category;
+
+            const category2 =
+                typeof product.category === "object"
+                    ? product.category?.categoryname
+                    : product.category;
+
+            return (
+                String(category1 || "").toLowerCase().trim() ===
+                String(category2 || "").toLowerCase().trim() &&
+                String(p._id) !== String(product._id)
+            );
+        })
         .slice(0, 4);
 
     return (
@@ -154,18 +200,22 @@ export default function ProductDetail({ products = [] }) {
             <h2 className="pd-related-title">YOU MAY ALSO BE INTERESTED IN FOLLOWING PRODUCT</h2>
             <div className="pd-related">
                 {related.map((p) => (
-                    <div className="pd-rel-card" key={p.id}>
-                        <Link to={`/products/${p.id}`} className="pd-rel-img">
+                    <div className="pd-rel-card" key={p._id}>
+                        <Link to={`/products/${p._id}`} className="pd-rel-img">
                             <img src={p.image} alt={p.title} loading="lazy" />
                         </Link>
-                        <Link to={`/products/${p.id}`} className="pd-rel-name">{p.title}</Link>
-                        <p>{money(p.price)}{p.maxPrice && <> – {money(p.maxPrice)}</>}</p>
+
+                        <Link to={`/products/${p._id}`} className="pd-rel-name">
+                            {p.title}
+                        </Link>
+
+                        <p>
+                            {money(p.price)}
+                            {p.maxPrice && <> – {money(p.maxPrice)}</>}
+                        </p>
                     </div>
                 ))}
             </div>
-
-
-
         </main>
     );
 }

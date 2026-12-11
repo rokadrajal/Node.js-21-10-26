@@ -8,14 +8,14 @@ const PRODUCTS = [
   {
     id: 1,
     title: "Jack Wolfskin Men's Gecko Fleece Pullover",
-    image: "/images/mostviewed1.png",
+    image: "/images/MostViewed/mostViewed1.png",
     price: 46,
     action: "Add to cart",
   },
   {
     id: 2,
     title: "Golden State Fruit California Fruit Gift Box",
-    image: "/images/bestsellers/bestsale6.png",
+    image: "/images/BestSellers/bestSeller6.png",
     price: 45,
     maxPrice: 51,
     action: "Choose variant",
@@ -23,14 +23,14 @@ const PRODUCTS = [
   {
     id: 3,
     title: "Douwe Egberts Excellent Aroma Whole Beans Coffee",
-    image: "/images/bestsellers/bestsale5.png",
+    image: "/images/BestSellers/bestSeller5.png",
     price: 31,
     action: "Add to cart",
   },
   {
     id: 4,
     title: "Cressi Pro Light Open Heel Diving Fin",
-    image: "/images/bestsellers/bestsale4.png",
+    image: "/images/BestSellers/bestSeller4.png",
     price: 55,
     oldPrice: 65,
     action: "Add to cart",
@@ -38,7 +38,7 @@ const PRODUCTS = [
   {
     id: 5,
     title: "Chef'n Buttercup Butter Maker",
-    image: "/images/bestsellers/bestsale3.png",
+    image: "/images/BestSellers/bestSeller3.png",
     price: 12,
     maxPrice: 14,
     action: "Add to cart",
@@ -46,7 +46,7 @@ const PRODUCTS = [
   {
     id: 6,
     title: "Celtic Cross iPhone 6 Case Eco Friendly Bamboo Wood Case",
-    image: "/images/bestsellers/bestsale2.png",
+    image: "/images/BestSellers/bestSeller2.png",
     price: 22,
     oldPrice: 25,
     action: "Add to cart",

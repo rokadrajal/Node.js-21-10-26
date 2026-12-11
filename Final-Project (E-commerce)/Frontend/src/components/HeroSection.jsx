@@ -4,12 +4,12 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import "./ui/HeroSection.css";
 
 const DEFAULT_IMAGES = [
-  "/images/slides/slide1.png",
-  "/images/slides/slide2.png",
-  "/images/slides/slide3.png",
-  "/images/slides/slide4.png",
-  "/images/slides/slide5.png",
-  "/images/slides/slide6.png",
+  "/images/Slides/slide1.png",
+  "/images/Slides/slide2.png",
+  "/images/Slides/slide3.png",
+  "/images/Slides/slide4.png",
+  "/images/Slides/slide5.png",
+  "/images/Slides/slide6.png",
   
 ];
 

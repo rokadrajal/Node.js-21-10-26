@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Container, Row, Col, Form, Button, Nav, Dropdown } from "react-bootstrap";
 import { FaUser, FaHeart, FaShoppingCart } from "react-icons/fa";
 import { FiChevronDown, FiMenu, FiX } from "react-icons/fi";
@@ -16,7 +16,6 @@ const NAV_LINKS = [
 const CURRENCIES = ["USD", "EUR", "GBP", "INR"];
 
 export default function Header({ cartCount = 0 }) {
-  const [active, setActive] = useState("Home");
   const [currency, setCurrency] = useState("USD");
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -28,7 +27,7 @@ export default function Header({ cartCount = 0 }) {
 
   return (
     <header className="site-header bg-white">
-      
+
       <div className="top-bar">
         <Container fluid className="px-4 px-lg-5">
           <div className="d-flex justify-content-between align-items-center py-2 border-bottom">
@@ -60,10 +59,10 @@ export default function Header({ cartCount = 0 }) {
         </Container>
       </div>
 
-      
+
       <Container fluid className="py-3 px-4 px-lg-5">
         <Row className="align-items-center g-3">
-         
+
           <Col xs="auto" className="d-lg-none">
             <button
               type="button"
@@ -77,12 +76,12 @@ export default function Header({ cartCount = 0 }) {
           </Col>
 
           <Col xs="auto">
-            <a href="/" className="logo" aria-label="Home">
+            <Link to="/" className="logo" aria-label="Home">
               <span className="logo-ring" />
-            </a>
+            </Link>
           </Col>
 
-          
+
           <Col xs={12} md className="order-3 order-md-0">
             <Form onSubmit={handleSearch} className="d-flex search-form">
               <Form.Control
@@ -111,7 +110,7 @@ export default function Header({ cartCount = 0 }) {
         </Row>
       </Container>
 
-     
+
       <Container fluid className="px-4 px-lg-5">
         <Nav className={`main-nav justify-content-between py-3 ${menuOpen ? "open" : ""}`}>
           {NAV_LINKS.map((link) => (

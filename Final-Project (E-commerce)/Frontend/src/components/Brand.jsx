@@ -4,18 +4,18 @@ import {Link} from "react-router-dom";
 import "./ui/Brand.css";
 
 const BRANDS = [
-  { id: 1, name: "Level Shoes", logo: "/images/brands/brand1.png" },
-  { id: 2, name: "Geox", logo: "/images/brands/brand2.png" },
-  { id: 3, name: "Sava", logo: "/images/brands/brand3.png" },
-  { id: 4, name: "Boxfresh", logo: "/images/brands/brand4.png" },
-  { id: 5, name: "Ahinsa Shoes", logo: "/images/brands/brand5.png" },
-  { id: 6, name: "Converse", logo: "/images/brands/brand6.png" },
-  { id: 7, name: "Lacoste", logo: "/images/brands/brand7.png" },
-  { id: 8, name: "Jimmy Choo", logo: "/images/brands/brand8.png" },
-  { id: 9, name: "Pleaser", logo: "/images/brands/brand9.png" },
-  { id: 10, name: "Ellie", logo: "/images/brands/brand10.png" },
-  { id: 11, name: "Clarks", logo: "/images/brands/brand11.png" },
-  { id: 12, name: "New Balance", logo: "/images/brands/brand12.png" },
+  { id: 1, name: "Level Shoes", logo: "/images/Brands/brand1.png" },
+  { id: 2, name: "Geox", logo: "/images/Brands/brand2.png" },
+  { id: 3, name: "Sava", logo: "/images/Brands/brand3.png" },
+  { id: 4, name: "Boxfresh", logo: "/images/Brands/brand4.png" },
+  { id: 5, name: "Ahinsa Shoes", logo: "/images/Brands/brand5.png" },
+  { id: 6, name: "Converse", logo: "/images/Brands/brand6.png" },
+  { id: 7, name: "Lacoste", logo: "/images/Brands/brand7.png" },
+  { id: 8, name: "Jimmy Choo", logo: "/images/Brands/brand8.png" },
+  { id: 9, name: "Pleaser", logo: "/images/Brands/brand9.png" },
+  { id: 10, name: "Ellie", logo: "/images/Brands/brand10.png" },
+  { id: 11, name: "Clarks", logo: "/images/Brands/brand11.png" },
+  { id: 12, name: "New Balance", logo: "/images/Brands/brand12.png" },
 ];
 
 export default function Brand({ title = "SHOP BY BRAND", brands = BRANDS }) {

@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Container, Row, Col, Form, Button } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import "./ui/Footer.css";
 
 const COLUMNS = [
@@ -14,11 +15,16 @@ const COLUMNS = [
       "Goods for Children",
       "Health and Beauty",
       "Home and Decor",
+      "Jewelry",
+      "Office Products",
+      "Pet Supplies",
+      "Sale",
+      "Sport and Fitness",
     ],
   },
   {
     title: "Information",
-    links: ["About Us", "Catalog", "Contact Us", "Collections", "Password", "Privacy Policy", "Blog"],
+    links: ["About Us", "Catalog", "Contact Us", "Collections", "Privacy Policy", "Blog"],
   },
   {
     title: "My Account",
@@ -81,7 +87,25 @@ export default function Footer() {
               <ul className="footer-list">
                 {col.links.map((link, i) => (
                   <li key={link + i}>
-                    <a href={`#${link.toLowerCase().replace(/\s+/g, "-")}`}>{link}</a>
+                    <Link
+                      to={
+                        col.title === "Categories"
+                          ? `/collections/${link.toLowerCase().trim().replace(/\s+/g, "-")}`
+                          : link === "About Us"
+                            ? "/aboutUs"
+                            : link === "Catalog"
+                              ? "/catalog"
+                              : link === "Collections"
+                                ? "/collections"
+                                : link === "Blog"
+                                  ? "/blog"
+                                  : link === "My Account" || link === "Log in"
+                                    ? "/account"
+                                    : "/"
+                      }
+                    >
+                      {link}
+                    </Link>
                   </li>
                 ))}
               </ul>

@@ -5,22 +5,6 @@ import axios from "axios";
 import "../components/ui/Cardlayout.css";
 import "../components/ui/Collection.css";
 
-const collections = [
-  { slug: "clothing-and-accessories", title: "Clothing and Accessories", count: 10, image: "/images/categories/category1.png" },
-  { slug: "computers-and-printers", title: "Computers and Printers", count: 10, image: "/images/categories/category3.png" },
-  { slug: "food-and-gift-baskets", title: "Food and Gift Baskets", count: 9, image: "/images/bestsellers/bestsale5.png" },
-  { slug: "furniture", title: "Furniture", count: 10, image: "/images/collection/collection2.png" },
-  { slug: "gift-cards-and-tickets", title: "Gift Cards and Tickets", count: 10, image: "/images/categories/category4.png" },
-  { slug: "goods-for-children", title: "Goods for Children", count: 10, image: "/images/deals/deal1.png" },
-  { slug: "health-and-beauty", title: "Health and Beauty", count: 9, image: "/images/gifts/gift1.png" },
-  { slug: "home-and-decor", title: "Home and Decor", count: 10, image: "/images/categories/category2.png" },
-  { slug: "jewelry", title: "Jewelry", count: 10, image: "/images/categories/category5.png" },
-  { slug: "office-products", title: "Office Products", count: 9, image: "/images/gifts/gift3.png" },
-  { slug: "pet-supplies", title: "Pet Supplies", count: 9, image: "/images/collection/collection1.png" },
-  { slug: "sale", title: "Sale", count: 10, image: "/images/gifts/gift2.png" },
-  { slug: "sport-and-fitness", title: "Sport and Fitness", count: 10, image: "/images/categories/category6.png" },
-];
-
 const SIZES = ["L", "XL", "XXL"];
 const COLORS = [
   { name: "Black", hex: "#000000" },
@@ -50,6 +34,13 @@ function Price({ p }) {
   );
 }
 
+const toSlug = (text = "") => {
+  return String(text)
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, "-");
+};
+
 
 export default function Cardlayout({
   data = [],
@@ -59,45 +50,42 @@ export default function Cardlayout({
 }) {
 
   const API = "http://localhost:3000/all-products";
-  const [alldata , setalldata] = useState([]);
+  const CATEGORY_API = "http://localhost:3000/all/category";
+  const [categoryData, setCategoryData] = useState([]);
+  const [alldata, setalldata] = useState([]);
 
   useEffect(() => {
     async function userData() {
-      const response = await axios.get(API);
+      try {
+        const [productResponse, categoryResponse] = await Promise.all([
+          axios.get(API),
+          axios.get(CATEGORY_API),
+        ]);
 
-      if (response.status == 200) {
-        setalldata(response.data.Product);
-      }
-      else {
-        console.log();
+        setalldata(productResponse.data.Product || []);
+        setCategoryData(categoryResponse.data.category || []);
+
+      } catch (error) {
+        console.log(error);
       }
     }
-    userData();
-    console.log(alldata);
 
+    userData();
   }, []);
 
-  const handleclick = () => {
-    const title = "Food and Gift Baskets"
-    const filterdata = alldata.filter((product) => {
-      return product.category.categoryname == title
-    });
-    console.log(filterdata);
-  }
-
-  useEffect(()=>{
-     handleclick();
-  },[alldata])
 
 
   const location = useLocation();
 
-  const rest = location.pathname
+  const slug = location.pathname
     .replace(/\/+$/, "")
     .slice(basePath.length)
-    .replace(/^\//, "");
-  const slug = collections.some((c) => c.slug === rest) ? rest : null;
-  const current = collections.find((c) => c.slug === slug);
+    .replace(/^\/+/, "");
+
+
+  const current = categoryData.find(
+    (c) => toSlug(c.categoryname) === slug
+  );
 
   const [view, setView] = useState("grid");
   const [sort, setSort] = useState("featured");
@@ -110,17 +98,45 @@ export default function Cardlayout({
     setPage(1);
   }, [slug, perPage, sort, size, color]);
 
+
   const items = useMemo(() => {
-    let list = [...alldata];
+    let list = alldata.filter((p) => {
+      const categoryName =
+        typeof p.category === "object"
+          ? p.category?.categoryname
+          : p.category;
 
-    if (size) list = list.filter((p) => !p.sizes || p.sizes.includes(size));
-    if (color) list = list.filter((p) => !p.colors || p.colors.includes(color));
+      if (!categoryName || !slug) return false;
 
-    if (sort === "price-asc") return list.sort((a, b) => a.price - b.price);
-    if (sort === "price-desc") return list.sort((a, b) => b.price - a.price);
-    if (sort === "title") return list.sort((a, b) => a.title.localeCompare(b.title));
+      return toSlug(categoryName) === slug;
+    });
+
+    if (size) {
+      list = list.filter(
+        (p) => !p.sizes || p.sizes.includes(size)
+      );
+    }
+
+    if (color) {
+      list = list.filter(
+        (p) => !p.colors || p.colors.includes(color)
+      );
+    }
+
+    if (sort === "price-asc") {
+      list.sort((a, b) => a.price - b.price);
+    }
+
+    if (sort === "price-desc") {
+      list.sort((a, b) => b.price - a.price);
+    }
+
+    if (sort === "title") {
+      list.sort((a, b) => a.title.localeCompare(b.title));
+    }
+
     return list;
-  }, [data, sort, size, color]);
+  }, [alldata, slug, sort, size, color]);
 
   const total = items.length;
   const totalPages = Math.max(Math.ceil(total / perPage), 1);
@@ -137,16 +153,20 @@ export default function Cardlayout({
         <aside className="cd-sidebar">
           <h2 className="cd-sidebar-title">COLLECTIONS</h2>
           <ul className="list-unstyled">
-            {collections.map((c) => (
-              <li key={c.slug}>
-                <Link
-                  to={`${basePath}/${c.slug}`}
-                  className={c.slug === slug ? "active" : ""}
-                >
-                  {c.title}
-                </Link>
-              </li>
-            ))}
+            {categoryData.map((c) => {
+              const categorySlug = toSlug(c.categoryname);
+
+              return (
+                <li key={c._id}>
+                  <Link
+                    to={`${basePath}/${categorySlug}`}
+                    className={categorySlug === slug ? "active" : ""}
+                  >
+                    {c.categoryname}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="cd-side-block">
@@ -212,7 +232,7 @@ export default function Cardlayout({
                       </Link>
                     </div>
                   </div>
-                  
+
                 ))}
               </div>
             </div>
@@ -221,31 +241,59 @@ export default function Cardlayout({
 
         <section className="cd-main">
           <h1 className="cd-title">
-            {current ? current.title.toUpperCase() : rootTitle}
+            {current?.categoryname
+              ? current.categoryname.toUpperCase()
+              : rootTitle}
           </h1>
 
           {!current && (
             <div className="collections-grid">
-              {collections.map((c) => (
-                <Link
-                  key={c.slug}
-                  to={`${basePath}/${c.slug}`}
-                  className="collection-card"
-                >
-                  <div className="collection-img-box">
-                    <img
-                      src={c.image}
-                      alt={c.title}
-                      className="collection-img"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h2 className="collection-name">{c.title}</h2>
-                  <p className="collection-count">
-                    {c.count} {c.count === 1 ? "product" : "products"}
-                  </p>
-                </Link>
-              ))}
+              {categoryData.map((c) => {
+                const slug = toSlug(c.categoryname);
+
+                const firstProduct = alldata.find((p) => {
+                  const categoryName =
+                    typeof p.category === "object"
+                      ? p.category?.categoryname
+                      : p.category;
+
+                  return toSlug(categoryName || "") === slug;
+                });
+
+                const count = alldata.filter((p) => {
+                  const categoryName =
+                    typeof p.category === "object"
+                      ? p.category?.categoryname
+                      : p.category;
+
+                  return toSlug(categoryName || "") === slug;
+                }).length;
+
+                return (
+                  <Link
+                    key={c._id}
+                    to={`${basePath}/${slug}`}
+                    className="collection-card"
+                  >
+                    <div className="collection-img-box">
+                      <img
+                        src={firstProduct?.image || c.img}
+                        alt={c.categoryname}
+                        className="collection-img"
+                        loading="lazy"
+                      />
+                    </div>
+
+                    <h2 className="collection-name">
+                      {c.categoryname}
+                    </h2>
+
+                    <p className="collection-count">
+                      {count} {count === 1 ? "product" : "products"}
+                    </p>
+                  </Link>
+                );
+              })}
             </div>
           )}
 

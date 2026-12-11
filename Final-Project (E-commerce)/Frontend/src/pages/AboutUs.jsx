@@ -27,25 +27,25 @@ const TEAM = [
   {
     id: 1,
     name: "John Doe",
-    image: "/images/aboutUs/about1.png",
+    image: "/images/AboutUs/about1.png",
     text: "Senior salesman with 15 years of experience. He knows everything about the products he offers.",
   },
   {
     id: 2,
     name: "Jessica Priston",
-    image: "/images/aboutUs/about2.png",
+    image: "/images/AboutUs/about2.png",
     text: "Mega positive shop assistant always ready to help you make the right choice and charm you with a smile.",
   },
   {
     id: 3,
     name: "Sam Kromstain",
-    image: "/images/aboutUs/about3.png",
+    image: "/images/AboutUs/about3.png",
     text: "Wholesale manager. Contact him if you want to buy a batch of the products offered at our store.",
   },
   {
     id: 4,
     name: "Edna Barton",
-    image: "/images/aboutUs/about4.png",
+    image: "/images/AboutUs/about4.png",
     text: "Quality control manager. Her mission is to check the products we ship and settle quality issues if any.",
   },
 ];

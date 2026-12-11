@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { FiChevronLeft, FiChevronRight, FiHeart, FiZoomIn } from "react-icons/fi";
 import { FaShoppingCart, FaTruck } from "react-icons/fa";
 import "./ui/BestSeller.css";
@@ -7,21 +7,21 @@ const PRODUCTS = [
   {
     id: 1,
     title: "Burt's Bees Baby Bee Getting Started Gift Set",
-    image: "/images/bestsellers/bestsale1.png",
+    image: "/images/BestSellers/bestSeller1.png",
     price: 12,
     action: "Add to cart",
   },
   {
     id: 2,
     title: "Celtic Cross iPhone 6 Case Eco Friendly Bamboo Wood Case",
-    image: "/images/bestsellers/bestsale2.png",
+    image: "/images/BestSellers/bestSeller2.png",
     price: 22,
     action: "Add to cart",
   },
   {
     id: 3,
     title: "Chef'n Buttercup Butter Maker",
-    image: "/images/bestsellers/bestsale3.png",
+    image: "/images/BestSellers/bestSeller3.png",
     price: 12,
     maxPrice: 14,
     action: "Choose variant",
@@ -29,7 +29,7 @@ const PRODUCTS = [
   {
     id: 4,
     title: "Cressi Pro Light Open Heel Diving Fin",
-    image: "/images/bestsellers/bestsale4.png",
+    image: "/images/BestSellers/bestSeller4.png",
     price: 55,
     oldPrice: 65,
     action: "Add to cart",
@@ -37,14 +37,14 @@ const PRODUCTS = [
   {
     id: 5,
     title: "Douwe Egberts Excellent Aroma Whole Beans Coffee 17.6 Ounce Package",
-    image: "/images/bestsellers/bestsale5.png",
+    image: "/images/BestSellers/bestSeller5.png",
     price: 31,
     action: "Add to cart",
   },
   {
     id: 6,
     title: "Golden State Fruit California Fruit Gift Box",
-    image: "/images/bestsellers/bestsale6.png",
+    image: "/images/BestSellers/bestSeller6.png",
     price: 45,
     action: "Add to cart",
   },

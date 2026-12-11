@@ -3,14 +3,14 @@ import "./ui/Gift.css";
 
 
 const GIFTS = {
-  beauty: { title: "Beauty Must-Haves", image: "/images/gifts/gift1.png", link: "#beauty" },
-  summer: { title: "Trendy Summer", image: "/images/gifts/gift2.png", link: "#summer" },
+  beauty: { title: "Beauty Must-Haves", image: "/images/Gifts/gift1.png", link: "#beauty" },
+  summer: { title: "Trendy Summer", image: "/images/Gifts/gift2.png", link: "#summer" },
   electronics: {
     title: "Top Electronics Deals Picks",
-    image: "/images/gifts/gift3.png",
+    image: "/images/Gifts/gift3.png",
     link: "#electronics",
   },
-  baby: { title: "50% Off Select Baby Clothing", image: "/images/gifts/gift4.png", link: "#baby" },
+  baby: { title: "50% Off Select Baby Clothing", image: "/images/Gifts/gift4.png", link: "#baby" },
 };
 
 function GiftCard({ item, className = "" }) {

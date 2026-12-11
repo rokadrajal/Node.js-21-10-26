@@ -1,5 +1,10 @@
 import Cardlayout from "./Cardlayout";
 
-export default function Catalog({ data }) {
-  return <Cardlayout data={data} basePath="/catalog" rootTitle="CATALOG" />;
+export default function Catalog() {
+  return (
+    <Cardlayout
+      basePath="/catalog"
+      rootTitle="CATALOG"
+    />
+  );
 }
