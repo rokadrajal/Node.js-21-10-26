@@ -96,7 +96,8 @@ Final-Project(E-commerce)/
 │   │   │   ├── Screenshot18.png
 │   │   │   ├── Screenshot19.png
 │   │   │   ├── Screenshot20.png
-│   │   │   └── Screenshot21.png
+│   │   │   ├── Screenshot21.png
+│   │   │   └── Screenshot22.png
 │   │   │
 │   │   ├── App.jsx
 │   │   └── main.jsx
@@ -189,3 +190,4 @@ Final-Project(E-commerce)/
 
 ## 🔗 Video Link
 
+https://drive.google.com/file/d/1BxXEbD2pu53e4O5IqttAnbJjUczp3L6w/view?usp=sharing

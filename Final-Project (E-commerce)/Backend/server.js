@@ -71,9 +71,9 @@ const Product = mongoose.model("product", ProductSchema);
 app.get("/add/category", async (req, res) => {
 
     await category.create({
-        categoryname: "SPORT AND FITNESS",
+        categoryname: "SPORT",
         img: "https://cdn.zivame.com/media/zcmsimages/configimages/ZC40KM-Moon%20Light/1_medium.jpg?t=1788948235",
-        description: "SPORT AND FITNESS"
+        description: "SPORT"
     });
 
     res.status(200).json({
